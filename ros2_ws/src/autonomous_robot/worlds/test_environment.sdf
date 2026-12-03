@@ -1,0 +1,242 @@
+
+<?xml version="1.0" ?>
+
+<sdf version="1.9">
+  <world name="test_environment">
+ 
+    <!-- World Systems -->
+
+    <plugin
+      filename="gz-sim-physics-system"
+      name="gz::sim::systems::Physics"> <!--محاسبات فیزیکی محیط-->
+    </plugin>
+
+    <plugin
+      filename="gz-sim-user-commands-system"
+      name="gz::sim::systems::UserCommands"><!--مدیریت فرمان های ایجاد و تغییر مدل-->
+    </plugin>
+
+    <plugin
+      filename="gz-sim-scene-broadcaster-system"
+      name="gz::sim::systems::SceneBroadcaster"><!--انتشار اطلاعات صحنه برای نمایشGazebo-->
+    </plugin>
+
+    <plugin
+      filename="gz-sim-sensors-system"
+      name="gz::sim::systems::Sensors"><!--پردازش حسگرهایی مانندGPU LiDAR-->
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- Physics -->
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <gravity>0 0 -9.8</gravity>
+
+    <!-- Scene -->
+    <scene>
+      <ambient>0.55 0.55 0.55 1</ambient>
+      <background>0.78 0.80 0.82 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <!-- Lighting -->
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.85 0.85 0.82 1</diffuse>
+      <specular>0.25 0.25 0.25 1</specular>
+      <direction>-0.5 0.2 -0.9</direction>
+    </light>
+
+    <!-- Ground -->
+    <model name="ground">
+      <static>true</static>
+      <link name="ground_link">
+
+        <collision name="ground_collision">
+          <geometry>
+            <box>
+              <size>10.2 8.2 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+
+        <visual name="ground_visual">
+          <geometry>
+            <box>
+              <size>10.2 8.2 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.48 0.50 0.51 1</ambient>
+            <diffuse>0.48 0.50 0.51 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <roughness>0.9</roughness>
+          </material>
+        </visual>
+
+      </link>
+      <pose>0 0 -0.05 0 0 0</pose>
+    </model>
+
+    <!-- Outer Walls -->
+
+    <model name="wall_north">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>10 0.2 1.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>10 0.2 1.5</size></box></geometry>
+          <material>
+            <ambient>0.78 0.80 0.81 1</ambient>
+            <diffuse>0.78 0.80 0.81 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+            <roughness>0.85</roughness>
+          </material>
+        </visual>
+      </link>
+      <pose>0 4 0.75 0 0 0</pose>
+    </model>
+
+    <model name="wall_south">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>10 0.2 1.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>10 0.2 1.5</size></box></geometry>
+          <material>
+            <ambient>0.78 0.80 0.81 1</ambient>
+            <diffuse>0.78 0.80 0.81 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+            <roughness>0.85</roughness>
+          </material>
+        </visual>
+      </link>
+      <pose>0 -4 0.75 0 0 0</pose>
+    </model>
+
+    <model name="wall_east">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 8 1.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 8 1.5</size></box></geometry>
+          <material>
+            <ambient>0.78 0.80 0.81 1</ambient>
+            <diffuse>0.78 0.80 0.81 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+            <roughness>0.85</roughness>
+          </material>
+        </visual>
+      </link>
+      <pose>5 0 0.75 0 0 0</pose>
+    </model>
+
+    <model name="wall_west">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 8 1.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 8 1.5</size></box></geometry>
+          <material>
+            <ambient>0.78 0.80 0.81 1</ambient>
+            <diffuse>0.78 0.80 0.81 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+            <roughness>0.85</roughness>
+          </material>
+        </visual>
+      </link>
+      <pose>-5 0 0.75 0 0 0</pose>
+    </model>
+
+    <!-- Internal Wall: Lower Segment -->
+    <model name="inner_wall_lower">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 2.6 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 2.6 1.2</size></box></geometry>
+          <material>
+            <ambient>0.72 0.75 0.76 1</ambient>
+            <diffuse>0.72 0.75 0.76 1</diffuse>
+            <roughness>0.85</roughness>
+          </material>
+        </visual>
+      </link>
+      <pose>0 -2.7 0.6 0 0 0</pose>
+    </model>
+
+    <!-- Internal Wall: Upper Segment -->
+    <model name="inner_wall_upper">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 2.6 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 2.6 1.2</size></box></geometry>
+          <material>
+            <ambient>0.72 0.75 0.76 1</ambient>
+            <diffuse>0.72 0.75 0.76 1</diffuse>
+            <roughness>0.85</roughness>
+          </material>
+        </visual>
+      </link>
+      <pose>0 2.7 0.6 0 0 0</pose>
+    </model>
+
+    <!-- Fixed Obstacle 1: Safety Orange -->
+    <model name="obstacle_1">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.8 0.8 0.8</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.8 0.8 0.8</size></box></geometry>
+          <material>
+            <ambient>0.85 0.32 0.08 1</ambient>
+            <diffuse>0.95 0.38 0.08 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <roughness>0.75</roughness>
+          </material>
+        </visual>
+      </link>
+      <pose>2 -1 0.4 0 0 0</pose>
+    </model>
+
+    <!-- Fixed Obstacle 2: Industrial Blue -->
+    <model name="obstacle_2">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.7 0.7 0.8</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.7 0.7 0.8</size></box></geometry>
+          <material>
+            <ambient>0.12 0.28 0.55 1</ambient>
+            <diffuse>0.16 0.34 0.68 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
+            <roughness>0.75</roughness>
+          </material>
+        </visual>
+      </link>
+      <pose>-2 1.5 0.4 0 0 0</pose>
+    </model>
+
+  </world>
+</sdf>
