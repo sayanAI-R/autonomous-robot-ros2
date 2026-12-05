@@ -3,7 +3,6 @@ import os
 
 from launch import LaunchDescription
 from launch_ros.actions import Node
-from launch.substitutions import Command
 from ament_index_python.packages import get_package_share_directory
 
 
@@ -28,33 +27,27 @@ def generate_launch_description():
             executable='robot_state_publisher',
             name='robot_state_publisher',
             parameters=[{
-                'robot_description': robot_description
+                'robot_description': robot_description,
+                'use_sim_time': True
             }]
         ),
+
         Node(
             package='joint_state_publisher_gui',
             executable='joint_state_publisher_gui',
-            name='joint_state_publisher_gui'
+            name='joint_state_publisher_gui',
+            parameters=[{
+                'use_sim_time': True
+            }]
         ),
-                Node(
-            package='tf2_ros',
-            executable='static_transform_publisher',
-            name='base_frame_connector',
-            arguments=[
-                '--x', '0',
-                '--y', '0',
-                '--z', '0',
-                '--roll', '0',
-                '--pitch', '0',
-                '--yaw', '0',
-                '--frame-id', 'autonomous_robot/base_link',
-                '--child-frame-id', 'base_link'
-            ]
-        ),
+
         Node(
             package='rviz2',
             executable='rviz2',
-            name='rviz2'
+            name='rviz2',
+            parameters=[{
+                'use_sim_time': True
+            }]
         )
 
     ])

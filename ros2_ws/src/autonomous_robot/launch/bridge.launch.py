@@ -1,3 +1,4 @@
+
 from launch import LaunchDescription
 from launch_ros.actions import Node
 
@@ -9,6 +10,7 @@ def generate_launch_description():
         executable='parameter_bridge',
         name='ros_gz_bridge',
         arguments=[
+            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
             '/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
             '/model/autonomous_robot/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             '/model/autonomous_robot/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V',
